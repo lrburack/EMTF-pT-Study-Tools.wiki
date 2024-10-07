@@ -18,7 +18,7 @@ An instance of the Dataset class.
 
 #### Example
 
-<pre><code class="language-python">
+```python
 mode = 15  
 training_data_builder = Dataset(  
     variables=[GeneratorVariables.for_mode(mode),  
@@ -27,7 +27,7 @@ training_data_builder = Dataset(
     shared_info=SharedInfo(mode=mode),  
     compress=True  
 )
-</code></pre>
+```
 
 ---
 
