@@ -102,6 +102,8 @@ None
 
 ---
 
+## Static Methods
+
 ### get_root
 <p>Builds a dictionary usable by the `Dataset` class from EMTFNtuple ROOT files. The dictionary key names correspond to the names of trees (e.g., "EMTFNtuple", "MuShowerNtuple"), and each one contains a TChain object.</p>
 
@@ -119,6 +121,8 @@ A tuple containing:
 - A list of file names that were successfully loaded.
 
 ---
+
+## Class Methods
 
 ### combine
 <p>Combines multiple `Dataset` objects into a single `Dataset` object. This method is used to add new variables to a dataset, not to add new events. The datasets must have been generated from the same NTuples and must contain the same number of events. The strictest filters across the input datasets will be applied to the result.</p>
