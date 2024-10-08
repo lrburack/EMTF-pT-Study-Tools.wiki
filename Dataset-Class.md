@@ -1,6 +1,18 @@
+## Method Summary
+| Method                              | Return type      | Description                                                                                               |
+|-------------------------------------|------------------|-----------------------------------------------------------------------------------------------------------------|
+| [\_\_init\_\_(variables, filters, shared_info, compress)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#__init__) | Dataset           | Initializes the `Dataset` object. |
+| [apply_filters(event, shared_info)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#apply_filters)   | bool             | Applies event filters to the provided event.                               |
+| [process_event(event)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#process_event)                | numpy.ndarray    | Processes a single event and returns the result. |
+| [build_dataset(raw_data)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#build_dataset)             | numpy.ndarray    | Builds the dataset from the raw input data. |
+| [get_features(features, filtered)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#get_features)    | numpy.ndarray    | Retrieves the specified features from the dataset. |
+| [randomize_event_order()](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#randomize_event_order)             | None             | Randomizes the order of events in the dataset. |
+| [get_root(base_dirs, files_per_endcap)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#get_root) | Tuple[dict, List[str]] | Builds a dictionary of ROOT files and returns a list of file names. |
+| [combine(datasets)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#combine)                   | Dataset          | Combines multiple `Dataset` objects into a single one. |
+
 ## Methods
 
-### __init__
+### \_\_init\_\_
 <p>Initializes the `Dataset` object with the specified training variables, filters, shared information, and compress option.</p>
 
 #### Parameters
@@ -102,8 +114,6 @@ None
 
 ---
 
-## Static Methods
-
 ### get_root
 <p>Builds a dictionary usable by the `Dataset` class from EMTFNtuple ROOT files. The dictionary key names correspond to the names of trees (e.g., "EMTFNtuple", "MuShowerNtuple"), and each one contains a TChain object.</p>
 
@@ -121,8 +131,6 @@ A tuple containing:
 - A list of file names that were successfully loaded.
 
 ---
-
-## Class Methods
 
 ### combine
 <p>Combines multiple `Dataset` objects into a single `Dataset` object. This method is used to add new variables to a dataset, not to add new events. The datasets must have been generated from the same NTuples and must contain the same number of events. The strictest filters across the input datasets will be applied to the result.</p>
