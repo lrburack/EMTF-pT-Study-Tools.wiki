@@ -1,14 +1,36 @@
+The `Dataset` class does the work of processing EMTFNtuples to compute features for $p_T$ assignment. 
+
+The class is designed to be:
+1. Easily reconfigured for exploring many hypothetical feature sets for many modes
+2. Efficient. (this code is 40x faster at producing a dataset than the previous code)
+3. Readable and easily extendable for future studies
+
+When initiated, the `Dataset` class is configured to determine what features to compute, how to filter events, and whether or not to compress the features. Then, the `build_dataset` method processes EMTFNtuples according to the configuration, and stores the output in the `data` attribute.
+
 ## Method Summary
 | Method                              | Return type      | Description                                                                                               |
 |-------------------------------------|------------------|-----------------------------------------------------------------------------------------------------------------|
-| [\_\_init\_\_(variables, filters, shared_info, compress)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#__init__) | Dataset           | Initializes the `Dataset` object. |
-| [apply_filters(event, shared_info)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#apply_filters)   | bool             | Applies event filters to the provided event.                               |
-| [process_event(event)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#process_event)                | numpy.ndarray    | Processes a single event and returns the result. |
-| [build_dataset(raw_data)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#build_dataset)             | numpy.ndarray    | Builds the dataset from the raw input data. |
-| [get_features(features, filtered)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#get_features)    | numpy.ndarray    | Retrieves the specified features from the dataset. |
-| [randomize_event_order()](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#randomize_event_order)             | None             | Randomizes the order of events in the dataset. |
-| [get_root(base_dirs, files_per_endcap)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#get_root) | Tuple[dict, List[str]] | Builds a dictionary of ROOT files and returns a list of file names. |
-| [combine(datasets)](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#combine)                   | Dataset          | Combines multiple `Dataset` objects into a single one. |
+| [`__init__(variables, filters, shared_info, compress)`](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#__init__) | Dataset           | Initializes the `Dataset` object. |
+| [`apply_filters(event, shared_info)`](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#apply_filters)   | bool             | Applies event filters to the provided event.                               |
+| [`process_event(event)`](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#process_event)                | numpy.ndarray    | Processes a single event and returns the result. |
+| [`build_dataset(raw_data)`](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#build_dataset)             | numpy.ndarray    | Builds the dataset from the raw input data. |
+| [`get_features(features, filtered)`](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#get_features)    | numpy.ndarray    | Retrieves the specified features from the dataset. |
+| [`randomize_event_order()`](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#randomize_event_order)             | None             | Randomizes the order of events in the dataset. |
+| [`get_root(base_dirs, files_per_endcap)`](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#get_root) | Tuple[dict, List[str]] | Builds a dictionary of ROOT files and returns a list of file names. |
+| [`combine(datasets)`](https://github.com/lrburack/EMTF-pT-Study-Tools/wiki/Dataset-Class#combine)                   | Dataset          | Combines multiple `Dataset` objects into a single one. |
+
+## Attribute Summary
+
+| Attribute           | Datatype                | Description                                                |
+|---------------------|-------------------------|------------------------------------------------------------|
+| `filters`           | `List[EventFilter]`      | The filters to apply to each event.                         |
+| `variables`         | `List[TrainingVariable]` | The variables to compute for each event.                    |
+| `compress`          | `bool`                   | Whether the dataset should be compressed.                   |
+| `feature_names`     | `List[str]`              | The names of all features included in the dataset.          |
+| `trainable_features`| `numpy.ndarray[bool]`    | A boolean mask to indicate generator variables.             |
+| `entry`             | `numpy.ndarray[float32]` | A float array holding the current event's feature values.   |
+| `shared_info`       | `SharedInfo`             | Provides shared information across different variables.     |
+
 
 ## Methods
 
@@ -107,10 +129,6 @@ A numpy array containing the requested features.
 
 ### randomize_event_order
 <p>Randomizes the order of events in the dataset. This affects both the data and the filtered event mask.</p>
-
-#### Returns
-
-None
 
 ---
 
